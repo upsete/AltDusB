@@ -3,8 +3,8 @@
 version = 4
 
 [[package]]
-name = "altdb"
-version = "0.4.0"
+name = "altdusb"
+version = "0.4.1"
 dependencies = [
  "anyhow",
  "base64",

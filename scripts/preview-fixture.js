@@ -1,5 +1,5 @@
 const fixture = {
-    version: '0.3.1',
+    version: '0.4.1',
     state: 'running',
     reason: '',
     root: false,
@@ -12,6 +12,8 @@ const fixture = {
         fixed_port: 5555,
         mdns_enabled: true,
         interfaces: [],
+        unix_require_ancestor_pidns: false,
+        unix_peer_context: null,
         private_pts: false,
         allow_adb_root: false,
     },
@@ -40,6 +42,9 @@ if (scenario === 'paused') {
 } else if (scenario === 'vsock') {
     fixture.config.backend = 'vsock';
     fixture.endpoints = ['vsock:3:5555'];
+} else if (scenario === 'unix') {
+    fixture.config.backend = 'unix';
+    fixture.endpoints = ['unix:/data/adb/altdusb/transport.sock'];
 } else if (scenario === 'root') {
     fixture.root = true;
     fixture.config.allow_adb_root = true;
@@ -54,7 +59,7 @@ if (scenario === 'paused') {
 window.ksu = {
     exec(command, options, callback) {
         const match = command.match(
-            /^\/data\/adb\/modules\/altdb\/bin\/altdb ctl --request '([\w-]+)'$/,
+            /^\/data\/adb\/modules\/altdusb\/bin\/altdusb ctl --request '([\w-]+)'$/,
         );
         if (!match) throw new Error('Unexpected fixture command');
         const request = JSON.parse(atob(match[1].replaceAll('-', '+').replaceAll('_', '/')));
@@ -80,16 +85,18 @@ window.ksu = {
                 ? []
                 : request.config.backend === 'vsock'
                   ? ['vsock:3:5555']
-                  : fixture.interfaces
-                        .filter((iface) =>
-                            selected.length ? selected.includes(iface.name) : iface.wifi,
-                        )
-                        .flatMap((iface) =>
-                            iface.addresses.map(
-                                (addr) =>
-                                    `${addr}:${request.config.port_mode === 'fixed' ? request.config.fixed_port : 37219}`,
-                            ),
-                        );
+                  : request.config.backend === 'unix'
+                    ? ['unix:/data/adb/altdusb/transport.sock']
+                    : fixture.interfaces
+                          .filter((iface) =>
+                              selected.length ? selected.includes(iface.name) : iface.wifi,
+                          )
+                          .flatMap((iface) =>
+                              iface.addresses.map(
+                                  (addr) =>
+                                      `${addr}:${request.config.port_mode === 'fixed' ? request.config.fixed_port : 37219}`,
+                              ),
+                          );
         }
         if (request.op === 'revoke')
             fixture.hosts = fixture.hosts.filter((h) => h.fingerprint !== request.fingerprint);

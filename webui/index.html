@@ -8,14 +8,14 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'"
     />
     <meta name="color-scheme" content="dark light" />
-    <title>altdb</title>
+    <title>AltDusB</title>
     <script type="module" src="./src/main.ts"></script>
   </head>
   <body>
     <main>
       <header class="topbar">
         <div class="brand-row">
-          <h1>altdb</h1>
+          <h1>AltDusB</h1>
           <span id="version" class="version-pill" hidden></span>
         </div>
         <div id="lang-dropdown" class="dropdown">
@@ -179,7 +179,7 @@
             class="switch"
             type="checkbox"
             role="switch"
-            aria-label="Enable altdb"
+            aria-label="Enable AltDusB"
             data-i18n-aria-label="enable"
           />
         </div>
@@ -244,6 +244,35 @@
               >
                 <button type="button" data-backend="tcp" aria-pressed="true">TCP</button>
                 <button type="button" data-backend="vsock" aria-pressed="false">vsock</button>
+                <button type="button" data-backend="unix" aria-pressed="false">Unix</button>
+              </div>
+            </div>
+
+            <div id="unix-settings" hidden>
+              <label class="setting-row">
+                <strong data-i18n="unix_ancestor_pidns">Require host PID namespace</strong>
+                <input
+                  id="unix-require-ancestor-pidns"
+                  class="switch"
+                  type="checkbox"
+                  role="switch"
+                />
+              </label>
+
+              <div class="setting-row">
+                <label for="unix-peer-context"
+                  ><strong data-i18n="unix_peer_context">Peer SELinux context</strong></label
+                >
+                <input
+                  id="unix-peer-context"
+                  class="context-input"
+                  type="text"
+                  maxlength="255"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  placeholder="u:r:host_daemon:s0"
+                />
               </div>
             </div>
 

@@ -18,7 +18,7 @@ const english = {
   settings: 'Settings',
   unsaved: 'Unsaved',
   discard: 'Reset',
-  enable: 'Enable altdb',
+  enable: 'Enable AltDusB',
   port: 'Connection port',
   port_random: 'Random',
   port_fixed: 'Fixed',
@@ -31,6 +31,8 @@ const english = {
   interfaces_reset: 'Auto',
   no_interfaces: 'No active IPv4 interfaces',
   interface_unavailable: 'Unavailable',
+  unix_ancestor_pidns: 'Require host PID namespace',
+  unix_peer_context: 'Peer SELinux context',
   private_pts: 'Private PTY',
   save: 'Save',
   hosts: 'Paired computers',
@@ -46,7 +48,7 @@ const english = {
   state_starting: 'Starting',
   unavailable: 'Service unavailable',
   encoding_failed: 'Could not encode the request',
-  no_service: 'Service is not running. Check module status or run altdb doctor',
+  no_service: 'Service is not running. Check module status or run altdusb doctor',
   invalid_reply: 'Invalid service response',
   failed: 'Operation failed',
   error_detail: 'Operation failed: {detail}',
@@ -67,12 +69,13 @@ const english = {
   revoke: 'Revoke',
   revoke_confirm: 'Confirm',
   invalid_port: 'Port must be 1024–65535',
+  invalid_peer_context: 'Invalid SELinux peer context',
 } as const;
 
 export type MessageKey = keyof typeof english;
 export type Locale = 'en' | 'zh-CN';
 export type LanguagePreference = 'auto' | Locale;
-export const languageStorageKey = 'altdb.language';
+export const languageStorageKey = 'altdusb.language';
 export const messages = {
   en: english,
   'zh-CN': {
@@ -95,7 +98,7 @@ export const messages = {
     settings: '设置',
     unsaved: '未保存',
     discard: '重置',
-    enable: '启用 altdb',
+    enable: '启用 AltDusB',
     port: '通信端口',
     port_random: '随机',
     port_fixed: '固定',
@@ -108,6 +111,8 @@ export const messages = {
     interfaces_reset: '恢复自动',
     no_interfaces: '无可用 IPv4 网卡',
     interface_unavailable: '不可用',
+    unix_ancestor_pidns: '要求宿主 PID 命名空间',
+    unix_peer_context: '对端 SELinux 上下文',
     private_pts: '独立 PTY',
     save: '保存',
     hosts: '已配对电脑',
@@ -123,7 +128,7 @@ export const messages = {
     state_starting: '启动中',
     unavailable: '服务不可用',
     encoding_failed: '请求编码失败',
-    no_service: '服务未运行，请检查模块状态或运行 altdb doctor',
+    no_service: '服务未运行，请检查模块状态或运行 altdusb doctor',
     invalid_reply: '服务返回无效响应',
     failed: '操作失败',
     error_detail: '操作失败：{detail}',
@@ -144,6 +149,7 @@ export const messages = {
     revoke: '撤销',
     revoke_confirm: '确认撤销',
     invalid_port: '端口范围需为 1024–65535',
+    invalid_peer_context: 'SELinux 对端上下文格式无效',
   } satisfies Record<MessageKey, string>,
 };
 
@@ -187,7 +193,9 @@ export const backendMessages: Record<string, string> = {
   'Host authorization revoked': '主机授权已撤销',
   'Service stopped': '服务已停止',
   'VM host connected': '虚拟机宿主已连接',
+  'Unix peer connected': 'Unix 对端已连接',
   'The vsock host connects without pairing': 'vsock 宿主无需配对',
+  'The Unix peer connects without pairing': 'Unix 对端无需配对',
   'Paired host connected': '已配对主机已连接',
   'Host paired successfully': '主机配对成功',
   'Pairing authentication failed': '配对认证失败',
@@ -221,11 +229,12 @@ export const backendMessages: Record<string, string> = {
   'fixed port must be 1024–65535': '固定端口必须为 1024–65535',
   'too many configured interfaces': '配置的网卡数量过多',
   'invalid network interface name': '网卡名称无效',
+  'invalid SELinux peer context': 'SELinux 对端上下文格式无效',
   'pairing window closed': '配对窗口已关闭',
   'pairing window expired': '配对窗口已到期',
   'host is no longer authorized': '主机授权已被撤销',
   'root required': '需要 root 权限',
-  'adb root is disabled in altdb': 'altdb 已禁用 adb root',
+  'adb root is disabled in AltDusB': 'AltDusB 已禁用 adb root',
   'network worker unavailable': '网络进程不可用',
   'connection limit reached': '已达到连接数量上限',
 };

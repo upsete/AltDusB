@@ -25,7 +25,7 @@ pub struct Store {
 pub struct AlreadyRunning;
 impl std::fmt::Display for AlreadyRunning {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("altdb is already running")
+        f.write_str("AltDusB is already running")
     }
 }
 
@@ -131,7 +131,7 @@ pub(super) fn usb_snapshot(path: &Path) -> Result<(Config, Vec<Host>)> {
     ensure!(dir.is_dir() && private(&dir), "invalid USB state directory");
     let config: Config = load(&path.join("config.json"))?;
     config.validate()?;
-    ensure!(config.enabled, "altdb disabled");
+    ensure!(config.enabled, "AltDusB disabled");
     let hosts: Vec<Host> = load(&path.join("hosts.json"))?;
     validate_hosts(&hosts)?;
     ensure!(!hosts.is_empty(), "pair a computer first");

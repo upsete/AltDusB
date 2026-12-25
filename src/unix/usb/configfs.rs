@@ -19,9 +19,9 @@ pub(super) enum Stage {
 impl Stage {
     pub fn instance(self) -> &'static str {
         if self == Self::Early {
-            "altdbearly"
+            "altdusbearly"
         } else {
-            "altdb"
+            "altdusb"
         }
     }
 }
@@ -159,7 +159,7 @@ impl Layout {
                         && functions.is_empty()
                         && directories(&base.join("functions"))?
                             .iter()
-                            .all(|p| p.ends_with("ffs.altdbearly"))
+                            .all(|p| p.ends_with("ffs.altdusbearly"))
                     {
                         config = candidate.clone();
                         break;

@@ -427,7 +427,7 @@ impl<L: Link> Connection<L> {
                 enable: name == "root:",
             }) {
                 Ok((message, _)) => message,
-                Err(e) => format!("altdb: {e}\n"),
+                Err(e) => format!("AltDusB: {e}\n"),
             };
             return Ok(Source::Bytes(Cursor::new(message.into_bytes())));
         }
@@ -515,7 +515,7 @@ impl<L: Link> Connection<L> {
         if command == "list-forward" {
             let mut list = String::new();
             for (local, r) in &self.reverse {
-                list.push_str(&format!("altdb {local} {}\n", r.target));
+                list.push_str(&format!("altdusb {local} {}\n", r.target));
             }
             return Ok(format!("{:04x}{list}", list.len()).into_bytes());
         }

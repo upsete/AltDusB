@@ -1,6 +1,8 @@
 [package]
-name = "altdb"
-version = "0.4.0"
+name = "altdusb"
+version = "0.4.1"
+authors = ["Nullptr", "yujincheng08"]
+repository = "https://github.com/LSPosed/AltDusB"
 edition = "2024"
 rust-version = "1.88"
 license = "Apache-2.0"
